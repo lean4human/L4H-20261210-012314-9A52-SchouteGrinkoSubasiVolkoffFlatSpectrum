@@ -24,6 +24,30 @@
           "value": "平坦谱确定了推论 4.7 中量子比特探测态系综的熵，为定理 4.9 的程序维数下界提供依据。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 has a single sector, even n admits j=0 and J=0, and J=n selects k=0. Active k always satisfies 2k≤n. Both denominators appearing in Eq. (183) remain strictly positive.",
+        "correspondence": {
+          "conclusion": "For every such n there exists one distribution satisfying Eq. (183) for all admissible J, with the sector sum restricted to J≤2j. This is equivalent to the flat spectrum in Eq. (182).",
+          "correspondence": "The range over j becomes k=0,…,floor(n/2), and the magnetic sum becomes the finite range i=0,…,2j with m=j−i. Multiplication by the positive factor 2J+1 in Eq. (181) gives precisely the frozen equality.",
+          "definitions": "The spin j=n/2−k is represented by tj=n−2k. The doubled integer CG coefficient implements the real Racah convention, and S sums all opposing magnetic inputs with output magnetic number zero.",
+          "hypotheses": "The copy number n is a positive natural number. Every active real weight is nonnegative, and the single distribution for this n has total mass one. Total spins have parity n and satisfy J≤n.",
+          "reviewer": "site-review-uo5-xih_cc3dhjPbz2oOjtZ7KnuVgxw7OXz8bvEftQU",
+          "scope": "The formal claim covers the whole qubit Conjecture 4.6 at every positive copy number, with the cited version retaining its conjecture status. The distinct qudit entropy conjecture and later processor questions have their own scope.",
+          "source_statement": "Conjecture 4.6, p. 36 of arXiv:2411.03648v2, requires the probability weights of the probe in Eq. (151) to give the common squared norm (182) for all J of the specified parity. Eq. (183) is the equivalent linear system."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines the coefficient and coherent sum locally. The original source is §4.2, Eq. (151), and §4.2.1, Eqs. (171)–(183). The fixed TrureTuring theorem is a prior solution and separately cited for proof CI.",
+        "domains": "The copy number, sector index and output spin are natural numbers in Lean. Incoming spins and magnetic quantities in CG are doubled integers, and all probability weights and coefficients are real.",
+        "evidence": {
+          "audit_sha256": "84508881cb05327ef9a82cbfe04572e21af779a1727f399c4b88a5b9e3199500",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56266883bb22b15cbb3e8d28a4eaa5a45599c3e25919c4262a45bd4d4124f806"
+        },
+        "nonvacuity": "The positive-n domain is nonempty and every such n has k=0 and J=n in its ranges. Normalization makes at least one active weight nonzero, and every left-hand side is strictly positive.",
+        "preparer": "site-publication-18acadc021cc676c2cfa9e4acb7c41affcbdf442",
+        "reviewer": "site-review-uo5-xih_cc3dhjPbz2oOjtZ7KnuVgxw7OXz8bvEftQU",
+        "source_sha256": "ec1b39ac275c776558dc4dbb9b4705a4cdd61a49199ef15450c9a14c920cff13",
+        "target_digest": "58566740e7696e0fece71917c23fc21488485caf6c9ca1b7a7eb8a7dee1e953c"
+      },
       "source": {
         "authors": [
           "Eddie Schoute",
@@ -37,7 +61,7 @@
         "revision": "18acadc021cc676c2cfa9e4acb7c41affcbdf442",
         "sha256": "ec1b39ac275c776558dc4dbb9b4705a4cdd61a49199ef15450c9a14c920cff13"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58566740e7696e0fece71917c23fc21488485caf6c9ca1b7a7eb8a7dee1e953c"
     }
   }
