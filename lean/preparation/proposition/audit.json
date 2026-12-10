@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the range has one sector j=1/2. For even n it includes j=0 and for odd n its smallest spin is j=1/2. The condition k≤n/2 avoids truncated subtraction.",
+      "clause": "copy-domain-sector-index",
+      "conclusion": "The target indexes every permitted spin sector through k and makes the probabilities available to all later equations for the given copy number.",
+      "definitions": "Section 4.2.1, Eqs. (173)–(174) and Conjecture 4.6 use spin j from (n mod 2)/2 through n/2. The substitution j=n/2−k yields the active range exactly.",
+      "dependencies": "The reindexing uses natural division, Finset.range and the arithmetic identity 2j=n−2k. The paper defines the probe in Eq. (151).",
+      "hypotheses": "The source uses qubit probes with a positive number of parallel reflections. The natural n and the guard 1 ≤ n preserve that domain.",
+      "nonvacuity": "For every allowed n the active range contains k=0, and the total-spin range includes J=n, so the target demands an actual distribution and equation.",
+      "quantifiers": "For every positive copy number n, the existential distribution follows the universal quantifier, allowing a new distribution at each n.",
+      "scope_and_credit": "The copy-number and sector indexing belong to Schoute, Grinko, Subaşı and Volkoff’s qubit Conjecture 4.6, arXiv:2411.03648v2, p. 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single active sector forces its probability to equal one by the sum constraint. Inactive values of the total Lean function never enter the equations.",
+      "clause": "common-probability-distribution",
+      "conclusion": "The target asks for nonnegative normalized weights satisfying all admissible spin equalities at once, as in the original conjecture and Eq. (183).",
+      "definitions": "The probability distribution described immediately after Eq. (151) becomes real weights indexed by k. Finset.range (n / 2 + 1) is its full finite support domain.",
+      "dependencies": "The probability interpretation comes from Section 4.2, Eq. (151), p. 32. The constraints use a finite real sum and real order in Mathlib.",
+      "hypotheses": "The weights are real and have no required values outside the active sector range. Nonnegativity is imposed on every active k and normalization uses the same range.",
+      "nonvacuity": "Normalization to one excludes a zero distribution. Each positive n has at least one active coordinate and must meet the simultaneous equality constraints.",
+      "quantifiers": "There exists one q for each n before the universal quantifier over J. Every active coordinate k must be nonnegative, and the same q appears in all equations.",
+      "scope_and_credit": "Eq. (151) and Conjecture 4.6 specify the distribution. TrureTuring later proves existence with explicitQ at the fixed revision cited in the publication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For J=n only k=0 survives. For the smallest J all allowed sectors participate. Both denominators are positive on the specified natural domain.",
+      "clause": "admissible-equations",
+      "conclusion": "Eq. (183) is reproduced with left side (2J+1)/choose(n+2,2) and right side the weighted square of each sector’s coherent sum, with the same equality direction.",
+      "definitions": "The guard J≤n−2k represents j≥J/2. The denominators are the real coercions of choose(n+2,2) and 2j+1, while the squared S is the coherent magnetic sum.",
+      "dependencies": "This clause uses the finite sum, binomial coefficient, and the real Clebsch–Gordan sum S defined in the frozen Target. The source is Eq. (183) on p. 36.",
+      "hypotheses": "Only the parity class specified in Eq. (179) is asserted. Each individual summand is included only when its spin j can couple to total spin J.",
+      "nonvacuity": "J=n meets the parity and order guards for every n≥1, and k=0 satisfies its summation guard, so the equation family cannot vanish through empty domains.",
+      "quantifiers": "All natural J bounded by n with J mod 2=n mod 2 are universally quantified for the same distribution, exactly the sequence written after Eq. (182).",
+      "scope_and_credit": "The equation is the authors’ equivalent linear system, motivated by numerical solutions for n≤60. The frozen theorem requires all positive n, as conjectured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the magnetic sum has exactly one term with m=0. At half-integral j its doubled magnetic inputs have the correct odd parity.",
+      "clause": "coherent-magnetic-sum",
+      "conclusion": "The frozen S evaluates the coherent sum before taking its square, preserving the cross terms in Eq. (183) and the zero output magnetic index.",
+      "definitions": "Let tj=2j and m=j−i. The doubled magnetic inputs are tj−2i and 2i−tj, while the output inputs are 2J and zero. Reversing enumeration preserves the finite sum.",
+      "dependencies": "The summand calls the real CG definition in Target. Its inputs agree with the S definition in the fixed SGVFlatSpectrum declaration, lines 95–99.",
+      "hypotheses": "The magnetic summation uses the two equal incoming spins and opposite magnetic numbers in Eqs. (178) and (181). The real coefficient convention is fixed separately.",
+      "nonvacuity": "Finset.range (tj+1) contains i=0 and includes i=tj, hence each allowed spin sector has its complete nonempty magnetic summation range.",
+      "quantifiers": "For any active sector and admissible J, the inner sum ranges over every magnetic index from −j to j once, with unit increments in physical spin.",
+      "scope_and_credit": "The coherent sum comes from the qubit specialization in the authors’ Eqs. (175)–(183). The doubled integer representation follows the fixed TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero spin and the endpoint magnetic numbers are included. The range of z begins at zero and ends at the nonnegative triangular factorial index A.",
+      "clause": "coefficient-convention",
+      "conclusion": "The frozen coefficient evaluates the Condon–Shortley real Clebsch–Gordan expression underlying the source’s coefficients. The prefactor uses the doubled total-spin dimension J+1.",
+      "definitions": "SpinValid and CGValid encode nonnegative spin, admissible magnetic number, addition, triangle and parity rules. CG uses the real Racah factorial formula with its alternating finite sum.",
+      "dependencies": "The coefficient is defined explicitly using Mathlib factorials, square root and a finite alternating sum. The fixed problem archive identifies this as the binding doubled-integer Racah convention.",
+      "hypotheses": "Admissible doubled inputs give integral factorial arguments. The z guard omits terms whose factorial arguments would be negative and invalid coefficient inputs return zero.",
+      "nonvacuity": "The inputs from S have the correct magnetic range and parity by construction. Whenever J≤2j, the equal-spin triangle condition and zero magnetic sum hold.",
+      "quantifiers": "The coefficient is defined for six doubled integer arguments. The target calls it only in the equal-spin, opposite-magnetic configuration needed in the conjecture.",
+      "scope_and_credit": "The paper refers to Clebsch–Gordan coefficients and the fixed TrureTuring archive records the Condon–Shortley convention and its coefficient owner. The local target reproduces that mathematical expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For J=0 the factor is exactly one and the equivalence still holds. For every other admissible J the same factor is nonzero.",
+      "clause": "flat-spectrum-equivalence",
+      "conclusion": "Multiplying the norm equality (182) using Eq. (181) by 2J+1 gives Eq. (183), which is the entire equality encoded by the frozen proposition.",
+      "definitions": "Equation (181) writes each squared norm as the sum of sector probabilities divided by (2j+1)(2J+1), times the squared coherent magnetic sum.",
+      "dependencies": "The equivalence needs only Eq. (181), Eq. (182), the positive dimension factor and the reindexing of j. The target uses the resulting system (183).",
+      "hypotheses": "Because J is a nonnegative integer, its dimension factor 2J+1 is strictly positive and multiplying by it preserves equivalence of the two equations.",
+      "nonvacuity": "The binomial coefficient choose(n+2,2) is positive for each n≥1, so the stipulated flat norm is a genuine, strictly positive target value.",
+      "quantifiers": "The equality of squared norms is required for every admissible J simultaneously, using the same distribution q for a given n.",
+      "scope_and_credit": "Conjecture 4.6 itself states (182), with (183) immediately provided as its equivalent system. Corollary 4.7 gives the ensuing entropy formula under the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56266883bb22b15cbb3e8d28a4eaa5a45599c3e25919c4262a45bd4d4124f806",
+  "repository": "lean4human/L4H-20261210-012314-9A52-SchouteGrinkoSubasiVolkoffFlatSpectrum",
+  "reviewer_operation": "site-review-uo5-xih_cc3dhjPbz2oOjtZ7KnuVgxw7OXz8bvEftQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the decoded English and Chinese publication content, the frozen README and Target.lean with the original paper at arXiv:2411.03648v2, Section 4.2, Eq. (151), and Section 4.2.1, Eqs. (173)–(183), including the complete Conjecture 4.6 paragraph and the ensuing linear system. The frozen proposition retains the positive-copy domain, all active spin sectors, the common nonnegative normalized distribution, total-spin parity, the restricted sector sum, real coherent magnetic sum, and the exact equality equivalent to the squared norm condition. All frozen mathematical obligations are accounted for by the six anchored clauses. The independent qudit conjecture and processor questions are recorded separately at their own paper coordinates. The source attributes the conjecture to the four paper authors and reports numerical evidence, while the recorded later TrureTuring theorem supplies the proof of this precise claim.",
+  "source_digest": "ec1b39ac275c776558dc4dbb9b4705a4cdd61a49199ef15450c9a14c920cff13",
+  "target_id": "proposition"
+}
