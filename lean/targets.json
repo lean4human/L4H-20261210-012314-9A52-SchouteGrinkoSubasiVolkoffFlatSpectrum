@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-012314-9A52-SchouteGrinkoSubasiVolkoffFlatSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider the qubit probe $\\Phi_n$ for $n$ parallel reflections. Let $j_k=n/2-k$ for $k=0,\\ldots,\\lfloor n/2\\rfloor$. Conjecture 4.6 asserts that there exist probabilities $q_k$ for these spin sectors such that, for every $J\\in\\{n\\bmod 2,n\\bmod 2+2,\\ldots,n\\}$,\n$$\n\\frac{2J+1}{\\binom{n+2}{2}}\n=\\sum_{0\\le k\\le\\lfloor n/2\\rfloor,\\;J\\le 2j_k}\n\\frac{q_k}{2j_k+1}\\left|\\sum_{m=-j_k}^{j_k} C^{J0}_{j_k m,\\,j_k(-m)}\\right|^2.\n$$\nThe magnetic index $m$ runs in unit steps and $C^{J0}_{j_k m,\\,j_k(-m)}$ is the real Clebsch–Gordan coefficient coupling the two spin-$j_k$ states to total spin $J$ and magnetic index $0$. Equation (181) makes this system equivalent to $\\lVert |v_J\\rangle\\rVert^2=1/\\binom{n+2}{2}$ for every such $J$.",
+          "title": "Schoute–Grinko–Subaşı–Volkoff Conjecture 4.6 on flat-spectrum probe probabilities",
+          "value": "A flat spectrum fixes the entropy of the qubit probe ensemble in Corollary 4.7, an ingredient of the lower bound on the program dimension in Theorem 4.9."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑用于 $n$ 次并行反射的量子比特探测态 $\\Phi_n$。令 $j_k=n/2-k$，其中 $k=0,\\ldots,\\lfloor n/2\\rfloor$。猜想 4.6 断言，存在这些自旋扇区上的概率 $q_k$，使得对每个 $J\\in\\{n\\bmod 2,n\\bmod 2+2,\\ldots,n\\}$ 都有\n$$\n\\frac{2J+1}{\\binom{n+2}{2}}\n=\\sum_{0\\le k\\le\\lfloor n/2\\rfloor,\\;J\\le 2j_k}\n\\frac{q_k}{2j_k+1}\\left|\\sum_{m=-j_k}^{j_k} C^{J0}_{j_k m,\\,j_k(-m)}\\right|^2.\n$$\n磁量子数 $m$ 以 $1$ 为步长取值。$C^{J0}_{j_k m,\\,j_k(-m)}$ 是将两个自旋为 $j_k$ 的态耦合到总自旋 $J$、总磁量子数 $0$ 的实 Clebsch–Gordan 系数。由式（181），该方程组等价于对所有上述 $J$ 都有 $\\lVert |v_J\\rangle\\rVert^2=1/\\binom{n+2}{2}$。",
+          "title": "Schoute–Grinko–Subaşı–Volkoff 猜想 4.6：平坦谱探测态的概率分布",
+          "value": "平坦谱确定了推论 4.7 中量子比特探测态系综的熵，为定理 4.9 的程序维数下界提供依据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eddie Schoute",
+          "Dmitry Grinko",
+          "Yiğit Subaşı",
+          "Tyler Volkoff"
+        ],
+        "locator": "§4.2.1, Conjecture 4.6 and equations (181)–(183), printed p. 36.",
+        "path": "README.md",
+        "prior_credit": "The authors propose Conjecture 4.6 after observing numerical solutions for copy numbers up to 60. The TrureTuring team proves the full existence statement with explicit weights in D5.S3.Quantum.Measurement.SGVFlatSpectrum.result at commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "revision": "18acadc021cc676c2cfa9e4acb7c41affcbdf442",
+        "sha256": "ec1b39ac275c776558dc4dbb9b4705a4cdd61a49199ef15450c9a14c920cff13"
+      },
+      "state": "preparing",
+      "target_digest": "58566740e7696e0fece71917c23fc21488485caf6c9ca1b7a7eb8a7dee1e953c"
+    }
+  }
 }
